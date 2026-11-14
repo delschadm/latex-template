@@ -3,7 +3,8 @@
 Zweisprachige Vorlage fuer einen Lebenslauf mit Anschreiben, jeweils auf zwei
 Seiten. Alle enthaltenen Namen, Kontaktdaten, Unternehmen, Bildungsstationen,
 Zeitraeume und Noten sind fiktive Beispieldaten, keine echte Bewerbung.
-Das Layout verwendet einen neutralen Avatar und keine echte Unterschrift.
+Das Layout verwendet ein generisches Profilbild und eine Beispielunterschrift.
+Beide Bilder werden mit dem Template ausgeliefert.
 
 ## Aufbau
 
@@ -19,7 +20,8 @@ Das Layout verwendet einen neutralen Avatar und keine echte Unterschrift.
 - [tex/components.tex](tex/components.tex): Avatar, Icons, Sprachbalken und Listen.
 - [tex/sidebar.tex](tex/sidebar.tex): linke Spalte.
 - [tex/cover-letter.tex](tex/cover-letter.tex): Anschreiben auf der zweiten Seite.
-- [assets](assets): SVG- und PDF-Icons; das Dokument verwendet die PDF-Icons.
+- [assets](assets): generisches Profilbild, Beispielunterschrift sowie SVG- und
+  PDF-Icons; das Dokument verwendet die PDF-Icons.
 
 ## Vorlage ausfuellen
 
@@ -49,8 +51,8 @@ Sie gelten fuer beide Bewerbungen, sofern eine Sprachdatei sie nicht ueberschrei
 | `\cvPhone` | Telefonnummer, am besten mit internationaler Vorwahl. |
 | `\cvDrivingLicenseClass` | Fuehrerscheinklasse in der Kontaktliste, z. B. `Klasse B`. |
 | `\cvDrivingLicense` | Text fuer die optionale zusaetzliche Fuehrerscheinzeile. |
-| `\cvProfileImage` | Relativer Pfad zum Foto; leer lassen fuer den neutralen Avatar. |
-| `\cvSignatureImage` | Relativer Pfad zur Unterschrift; leer lassen fuer einen gedruckten Namen. |
+| `\cvProfileImage` | Relativer Bildpfad; standardmaessig `assets/profile.png`. Leer lassen fuer den neutralen Avatar. |
+| `\cvSignatureImage` | Relativer Bildpfad; standardmaessig `assets/sign.png`. Leer lassen fuer einen gedruckten Namen. |
 | `\cvITSkills` | Software- und IT-Kenntnisse, jeweils als `\item`. |
 | `\letterPosition` | Genaue Bezeichnung der ausgeschriebenen Stelle. |
 | `\letterCompany` | Name des Unternehmens, bei Bedarf mit Abteilung oder Kontaktperson. |
@@ -149,15 +151,24 @@ LaTeX-Sonderzeichen wie `&`, `%` und `_` als `\&`, `\%` und `\_` schreiben.
 
 ## Eigene Bilder und Datenschutz
 
-Leere Werte fuer `\cvProfileImage` und `\cvSignatureImage` erzeugen den Avatar
-und einen gedruckten Namen statt einer Unterschrift. Fuer eine private Bewerbung
-koennen die Werte auf eigene Dateien zeigen, beispielsweise
-`private/profile.png` und `private/sign.png`.
+Die mitgelieferten Dateien [assets/profile.png](assets/profile.png) und
+[assets/sign.png](assets/sign.png) sind generische Beispielbilder und werden
+standardmaessig in beiden Sprachfassungen verwendet:
 
-[.gitignore](.gitignore) schliesst [private](private), die lokalen Originalbilder
-`assets/profile.png` und `assets/sign.png` sowie generierte Bewerbungs-PDFs und
-Build-Hilfsdateien aus. Die PDF-Icons bleiben versioniert.
-Ignorierte Originaldateien bleiben lokal erhalten und sind nicht anonymisiert.
+```tex
+\newcommand{\cvProfileImage}{assets/profile.png}
+\newcommand{\cvSignatureImage}{assets/sign.png}
+```
+
+Leere Werte erzeugen stattdessen den gezeichneten Avatar und einen gedruckten
+Namen. Fuer eine private Bewerbung eigene Bilder unter `private/profile.png`
+und `private/sign.png` ablegen und die beiden Pfade entsprechend aendern.
+Die versionierten Beispielbilder nicht durch persoenliche Bilder ersetzen.
+
+[.gitignore](.gitignore) schliesst den lokalen Ordner `private/` und
+Build-Hilfsdateien aus. Die generischen Bilder und PDF-Icons bleiben
+versionierbar. Durch die Ausnahme `!main*.pdf` sind auch die erzeugten
+Bewerbungs-PDFs versionierbar; PDFs mit echten Daten nicht committen.
 
 **Wichtig:** Gitignore anonymisiert keine Inhalte und schuetzt keine bereits
 versionierten Dateien. Persoenliche Daten nicht in die oeffentlich versionierten

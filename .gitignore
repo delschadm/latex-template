@@ -9,9 +9,7 @@
 *.toc
 *.xdv
 
-# Personal images and optional local application data.
-/assets/profile.png
-/assets/sign.png
+# Optional local application data; generic template images stay versioned.
 /private/
 .DS_Store
 !main*.pdf
