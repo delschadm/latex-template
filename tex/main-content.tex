@@ -1,0 +1,131 @@
+\begin{tikzpicture}[remember picture, overlay]
+\node[anchor=north west,inner sep=0pt] at
+    ([xshift=6.7cm,yshift=\dimexpr-1cm-\maincontentshift\relax]current page.north west) {%
+\begin{minipage}[t]{13cm}
+    \raggedright
+
+    {\color{bourbon}\small\bfseries
+        \faIcon{briefcase}\hspace{0.25cm}BERUFSERFAHRUNG\par}
+    \vspace{0.25cm}
+    {\color{bourbon}\hrule height 0.5pt}
+    \vspace{0.45cm}
+
+    \begin{tikzpicture}
+        \node[anchor=north west,inner sep=0pt,text width=12.15cm,align=left] (family) at (0.55cm,0) {%
+            {\footnotesize\bfseries Studentisches Projekt -- Laboranalytik\par}
+            \vspace{0.12cm}
+            {\scriptsize\color{bourbon}10.2019 -- 09.2020\par}
+            \vspace{0.25cm}
+            {\scriptsize\itshape Organisation \textbullet\ Zeitmanagement \textbullet\ Verantwortung\par}
+            \vspace{0.30cm}
+            {\scriptsize
+            \begin{list}{\textendash}{%
+                \setlength{\leftmargin}{0.35cm}%
+                \setlength{\labelwidth}{0.16cm}%
+                \setlength{\labelsep}{0.19cm}%
+                \setlength{\itemsep}{0.25cm}%
+                \setlength{\parsep}{0pt}%
+                \setlength{\topsep}{0pt}%
+                \setlength{\partopsep}{0pt}%
+            }
+                \item Planung und Durchf\"uhrung eines studentischen Laborprojekts
+                \item Dokumentation und Pr\"asentation der Projektergebnisse
+            \end{list}\par}
+        };
+        \node[anchor=north west,inner sep=0pt,text width=12.15cm,align=left] (work) at
+            ([yshift=-0.85cm]family.south west) {%
+            {\footnotesize\bfseries Werkstudentin -- Qualit\"atssicherung\par}
+            \vspace{0.12cm}
+            {\scriptsize\textbf{Beispiel Pharma GmbH}\par
+            Musterstadt\par}
+            \vspace{0.08cm}
+            {\scriptsize\color{bourbon}04.2019 -- 09.2019\par}
+            \vspace{0.25cm}
+            {\scriptsize\itshape LIMS \textbullet\ Chargendokumentation \textbullet\ Teamf\"ahigkeit\par}
+            \vspace{0.30cm}
+            {\scriptsize
+            \begin{list}{\textendash}{%
+                \setlength{\leftmargin}{0.35cm}%
+                \setlength{\labelwidth}{0.16cm}%
+                \setlength{\labelsep}{0.19cm}%
+                \setlength{\itemsep}{0.25cm}%
+                \setlength{\parsep}{0pt}%
+                \setlength{\topsep}{0pt}%
+                \setlength{\partopsep}{0pt}%
+            }
+                \item Erstellung von Fertigwarenzertifikaten mit LIMS
+                \item Unterst\"utzung bei der Ausgabe und R\"uckgabe von Chargenberichten
+                \item Einblicke in qualit\"atsbezogene Dokumentation und pharmazeutische Arbeitsabl\"aufe
+            \end{list}\par}
+        };
+        \coordinate (workmark) at ([xshift=-0.4cm,yshift=-0.18cm]work.north west);
+        \coordinate (familymark) at ([xshift=-0.4cm,yshift=-0.18cm]family.north west);
+        \coordinate (workend) at (familymark |- work.south west);
+        \draw[bourbon!45,line width=0.7pt] (familymark) -- ([yshift=0.36cm]workend);
+        \foreach \dotoffset in {0,0.12,0.24} {
+            \fill[bourbon!45] ([yshift=\dotoffset cm]workend) circle (0.025cm);
+        }
+        \fill[skillgold] (workmark) circle (0.075cm);
+        \fill[skillgold] (familymark) circle (0.075cm);
+    \end{tikzpicture}\par
+
+    \vspace{0.85cm}
+    {\color{bourbon}\small\bfseries
+        \faIcon{graduation-cap}\hspace{0.25cm}BILDUNG\par}
+    \vspace{0.25cm}
+    {\color{bourbon}\hrule height 0.5pt}
+    \vspace{0.45cm}
+
+    \begin{tikzpicture}
+        \node[anchor=north west,inner sep=0pt,text width=12.15cm,align=left] (master) at (0.55cm,0) {%
+            {\footnotesize\bfseries Master of Science (M.\,Sc.) Chemie\par}
+            \vspace{0.12cm}
+            {\scriptsize\bfseries Beispieluniversit\"at Musterstadt\par}
+            \vspace{0.08cm}
+            {\scriptsize\color{bourbon}Wintersemester 2018/19 -- Sommersemester 2020\par}
+            \vspace{0.25cm}
+            {\scriptsize\itshape Erfolgreich abgeschlossen \textbullet\ Abschlussnote: 2,0\par}
+            \vspace{0.25cm}
+            {\scriptsize
+            \textbf{Masterarbeit:} ,,Analytische Methoden zur Qualit\"atskontrolle``\par}
+            \vspace{0.20cm}
+            {\scriptsize
+            \begin{list}{\textendash}{%
+                \setlength{\leftmargin}{0.35cm}%
+                \setlength{\labelwidth}{0.16cm}%
+                \setlength{\labelsep}{0.19cm}%
+                \setlength{\itemsep}{0.25cm}%
+                \setlength{\parsep}{0pt}%
+                \setlength{\topsep}{0pt}%
+                \setlength{\partopsep}{0pt}%
+            }
+                \item Vorbereitung und Durchf\"uhrung analytischer Versuche
+                \item Selbstst\"andige Messung und Auswertung von Labordaten
+                \item Vergleich von Methoden und Dokumentation der Ergebnisse
+            \end{list}\par}
+        };
+        \node[anchor=north west,inner sep=0pt,text width=12.15cm,align=left] (bachelor) at
+            ([yshift=-0.55cm]master.south west) {%
+            {\footnotesize\bfseries Bachelor of Science (B.\,Sc.) Chemie\par}
+            \vspace{0.12cm}
+            {\scriptsize\bfseries Beispieluniversit\"at Musterstadt\par}
+            \vspace{0.08cm}
+            {\scriptsize\color{bourbon}Wintersemester 2015/16 -- Sommersemester 2018\par}
+            \vspace{0.25cm}
+            {\scriptsize\itshape Erfolgreich abgeschlossen\par}
+            \vspace{0.25cm}
+            % {\scriptsize\textbf{Bachelorarbeit:} \ldots\par}
+        };
+        \coordinate (mastermark) at ([xshift=-0.4cm,yshift=-0.18cm]master.north west);
+        \coordinate (bachelormark) at ([xshift=-0.4cm,yshift=-0.18cm]bachelor.north west);
+        \coordinate (masterend) at (mastermark |- bachelor.south west);
+        \draw[bourbon!45,line width=0.7pt] (mastermark) -- ([yshift=0.36cm]masterend);
+        \foreach \dotoffset in {0,0.12,0.24} {
+            \fill[bourbon!45] ([yshift=\dotoffset cm]masterend) circle (0.025cm);
+        }
+        \fill[skillgold] (mastermark) circle (0.075cm);
+        \fill[skillgold] (bachelormark) circle (0.075cm);
+    \end{tikzpicture}\par
+\end{minipage}
+};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+# Build output; keep PDF icons in assets.
+/*.pdf
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.xdv
+
+# Personal images and optional local application data.
+/assets/profile.png
+/assets/sign.png
+/private/
+.DS_Store

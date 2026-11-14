@@ -1,0 +1,61 @@
+\newcommand{\cvprofilepicture}{%
+    \begin{tikzpicture}
+        \fill[white] (0,0) circle (2.08cm);
+        \clip (0,0) circle (2cm);
+        \ifx\cvProfileImage\empty
+            \fill[bourbon!15] (0,0) circle (2cm);
+            \fill[bourbon!50] (0,0.55) circle (0.65cm);
+            \fill[bourbon!50] (0,-1.65) ellipse (1.45cm and 1.2cm);
+        \else
+            \node at (0,-0.2) {\includegraphics[width=4cm]{\cvProfileImage}};
+        \fi
+    \end{tikzpicture}%
+}
+
+\newcommand{\skilldiamond}{%
+    \begin{tikzpicture}[baseline=-0.5ex]
+        \fill[skillgold] (0,0.08) -- (0.08,0) --
+            (0,-0.08) -- (-0.08,0) -- cycle;
+    \end{tikzpicture}%
+}
+
+\newsavebox{\sidebariconreference}
+\newcommand{\sidebaricon}[1]{%
+    \sbox{\sidebariconreference}{X}%
+    \makebox[\sidebariconsize][c]{%
+        \raisebox{\dimexpr\ht\sidebariconreference/2-\height/2\relax}{%
+            \includegraphics[width=\sidebariconsize,height=\sidebariconsize,keepaspectratio]{assets/#1.pdf}}}%
+}
+
+\newcommand{\sidebarheading}[2][world_icon]{%
+    {\color{white}\footnotesize\bfseries
+    \begin{tabular}{@{}l@{\hspace{0.25cm}}>{\raggedright\arraybackslash}p{\sidebartextwidth}@{}}
+        \sidebaricon{#1} & #2
+    \end{tabular}\par}%
+    \vspace{0.25cm}%
+}
+
+\newcommand{\cvlanguage}[3]{%
+    {\color{white}\small\makebox[\languagebarwidth][l]{#1\hfill {\scriptsize #2}}\par}%
+    \vspace{0.25cm}%
+    \nointerlineskip
+    \begin{tikzpicture}[rounded corners=0.05cm]
+        \pgfmathsetlengthmacro{\languagefillwidth}{#3*\languagebarwidth}%
+        \fill[white,opacity=0.25] (0,0) rectangle (\languagebarwidth,0.10cm);
+        \fill[white] (0,0) rectangle (\languagefillwidth,0.10cm);
+    \end{tikzpicture}\par
+}
+
+\newenvironment{cvskilllist}{%
+    \color{white}\footnotesize\raggedright
+    \begin{list}{\skilldiamond}{%
+        \setlength{\leftmargin}{0.35cm}%
+        \setlength{\rightmargin}{0pt}%
+        \setlength{\labelwidth}{0.16cm}%
+        \setlength{\labelsep}{0.19cm}%
+        \setlength{\itemsep}{0.25cm}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\topsep}{0pt}%
+        \setlength{\partopsep}{0pt}%
+    }%
+}{\end{list}}

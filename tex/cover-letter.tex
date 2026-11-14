@@ -1,0 +1,69 @@
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[bourbon] (current page.north west)
+        rectangle ([yshift=-6cm]current page.north east);
+
+    \node[inner sep=0pt] at
+        ([xshift=3cm,yshift=-4.92cm]current page.north west) {%
+        \cvprofilepicture
+    };
+
+    \node[anchor=north east,inner sep=0pt,text=white] at
+        ([xshift=-1.5cm,yshift=-0.5cm]current page.north east) {%
+        \begin{minipage}{18cm}
+            \raggedleft\fontsize{\lettercontactfontsize}{\dimexpr\lettercontactfontsize+2pt\relax}\selectfont
+            \setlength{\sidebariconsize}{0.3cm}
+            % {\footnotesize\bfseries \cvSidebarName\par}
+            % \vspace{0.12cm}
+            \makebox[\linewidth][s]{%
+                \mbox{\sidebaricon{location-pin-svgrepo-com}\hspace{0.12cm}\cvStreet \ -- \letterContactCity}%
+                \hfill
+                \mbox{\sidebaricon{mail-open-alt-svgrepo-com}\hspace{0.12cm}\cvEmail}%
+                \hfill
+                \mbox{\sidebaricon{iphone-svgrepo-com}\hspace{0.12cm}\cvPhone}%
+            }\par
+        \end{minipage}
+    };
+
+    \node[anchor=west,inner sep=0pt,text=white,
+        font=\fontsize{20}{24}\selectfont\bfseries] at
+        ([xshift=5.6cm,yshift=-4.92cm]current page.north west) {\cvSidebarName};
+
+    \node[anchor=north west,inner sep=0pt] (letterrecipient) at
+        ([xshift=\letterleftmargin,yshift=-8.5cm]current page.north west) {%
+        \begin{minipage}{10cm}
+            \raggedright\scriptsize
+            \letterCompany\par
+            \letterCompanyStreet\par
+            \letterCompanyCity\par
+        \end{minipage}
+    };
+
+    \coordinate (letterrightedge) at ([xshift=-\letterrightmargin]current page.north east);
+    \node[anchor=north east,inner sep=0pt] (letterdate) at
+        (letterrecipient.north -| letterrightedge) {%
+        {\scriptsize\letterDate}
+    };
+
+    \node[anchor=north west,inner sep=0pt] at
+        ([yshift=-1.25cm]letterrecipient.south west) {%
+        \begin{minipage}{\dimexpr\paperwidth-\letterleftmargin-\letterrightmargin\relax}
+            \raggedright\scriptsize
+            {\footnotesize\bfseries\color{bourbon}
+                \letterSubject\par}
+            \vspace{0.75cm}
+            \letterSalutation\par
+            \vspace{-0.20cm}
+            {\setlength{\parskip}{0.35cm}\setlength{\rightskip}{0pt}\letterText\par}
+            \vspace{0.65cm}
+            \letterClosing\par
+            \vspace{0.1cm}
+            \ifx\cvSignatureImage\empty
+                {\bfseries \cvSidebarName\par}
+            \else
+                \includegraphics[width=5cm]{\cvSignatureImage}\par
+            \fi
+            \vspace{0.1cm}
+            % {\bfseries \cvSidebarName\par}
+        \end{minipage}
+    };
+\end{tikzpicture}

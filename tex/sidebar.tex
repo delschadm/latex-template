@@ -1,0 +1,89 @@
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[bourbon]
+        (current page.north west)
+        rectangle
+        ([xshift=6cm]current page.south west);
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \node at ([xshift=3cm,yshift=\dimexpr-4cm-\sidebarshift\relax]current page.north west) {
+    \cvprofilepicture
+    };
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north,inner sep=0pt] at
+        ([xshift=3cm,yshift=\dimexpr-6.4cm-\sidebarshift-\sidebarcontentshift\relax]current page.north west) {
+        \parbox{\sidebarcontentwidth}{\centering\color{white}
+            {\small\bfseries \cvSidebarName\par}
+            \vspace{0.10cm}
+            {\scriptsize \cvAcademicTitle\par}
+        }
+    };
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[white, line width=0.5pt]
+        ([xshift=0.6cm,yshift=\dimexpr-7.85cm-\sidebarshift-\sidebarcontentshift\relax]current page.north west)
+        -- ([xshift=5.4cm,yshift=\dimexpr-7.85cm-\sidebarshift-\sidebarcontentshift\relax]current page.north west);
+\end{tikzpicture}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node[anchor=north west,inner sep=0pt] at
+    ([xshift=0.6cm,yshift=\dimexpr-8.35cm-\sidebarshift-\sidebarcontentshift\relax]current page.north west) {
+\begin{minipage}{\sidebarcontentwidth}
+
+{\color{white}\scriptsize
+\begin{tabular}{@{}l@{\hspace{0.15cm}}>{\raggedright\arraybackslash}p{\sidebartextwidth}@{}}
+    \multicolumn{2}{@{}l@{}}{\makebox[\sidebarcontentwidth][l]{%
+        \sidebaricon{id-card-svgrepo-com}\hspace{0.15cm}\cvBirthDate
+        \hfill|\hfill\sidebaricon{pass-svgrepo-com}\hspace{0.15cm}\cvNationality}} \\[0.10cm]
+    \sidebaricon{marriage-svgrepo-com} & \cvMaritalStatus \\[0.10cm]
+    \sidebaricon{car-svgrepo-com} & \cvDrivingLicenseClass \\[0.10cm]
+\end{tabular}\par}
+
+\vspace{0.30cm}
+{\color{white}\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{0.15cm}}>{\raggedright\arraybackslash}p{\sidebartextwidth}@{}}
+    \raisebox{-0.5\normalbaselineskip}{\sidebaricon{location-pin-svgrepo-com}} & \cvStreet\newline \cvCity \\[0.10cm]
+    \sidebaricon{mail-open-alt-svgrepo-com} & \cvEmail \\[0.10cm]
+    \sidebaricon{iphone-svgrepo-com} & \cvPhone
+\end{tabular}\par}
+
+\ifcvShowDrivingLicense
+    {\color{white}\footnotesize\skilldiamond\hspace{0.19cm}\cvDrivingLicense\par}
+\fi
+
+\vspace{0.50cm}
+{\color{white}\hrule height 0.5pt}
+
+\vspace{1cm}
+\sidebarheading{\cvLanguagesHeading}
+\cvLanguages
+
+\vspace{1cm}
+\sidebarheading[ability-business-skill-svgrepo-com]{SOFT SKILLS}
+\begin{cvskilllist}
+    \cvSoftSkills
+\end{cvskilllist}
+
+\vspace{0.5cm}
+\sidebarheading[science-svgrepo-com]{\cvSoftwareHeading}
+\begin{cvskilllist}
+    \cvITSkills
+\end{cvskilllist}
+
+\end{minipage}
+};
+\end{tikzpicture}
+
+% \begin{tikzpicture}[remember picture, overlay]
+%     \node[anchor=south east,inner sep=0pt,text=white,font=\scriptsize] at
+%         ([xshift=5.4cm,yshift=\dimexpr1.1cm-\sidebarcontentshift\relax]current page.south west) {%
+%         \number\day.\space
+%         \ifcase\month\or Januar\or Februar\or M\"arz\or April\or Mai\or Juni\or
+%         Juli\or August\or September\or Oktober\or November\or Dezember\fi
+%         \space\number\year
+%     };
+% \end{tikzpicture}
