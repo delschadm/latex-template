@@ -14,3 +14,4 @@
 /assets/sign.png
 /private/
 .DS_Store
+!main*.pdf
