@@ -1,0 +1,29 @@
+name: Public CV
+on:
+  push:
+    branches: [cv_masud]
+    paths: [masud.tex, .github/workflows/cv.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: public-cv
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
+          pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -jobname=Masud-Delschad-CV masud.tex
+          test -s Masud-Delschad-CV.pdf
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view cv-masud >/dev/null 2>&1; then
+            gh release upload cv-masud Masud-Delschad-CV.pdf --clobber
+          else
+            gh release create cv-masud Masud-Delschad-CV.pdf --target "$GITHUB_SHA" --title "Masud Delschad – Lebenslauf" --notes "Automatisch aus dem Branch cv_masud erstellt." --latest=false
+          fi
