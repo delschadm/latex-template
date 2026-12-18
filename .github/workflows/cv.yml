@@ -2,7 +2,7 @@ name: Public CV
 on:
   push:
     branches: [cv_masud]
-    paths: [masud.tex, .github/workflows/cv.yml]
+    paths: ['*.tex', 'content/**', 'tex/**', 'assets/**', '.github/workflows/cv.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,14 +16,20 @@ jobs:
           persist-credentials: false
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-recommended lmodern
-          pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -jobname=Masud-Delschad-CV masud.tex
-          test -s Masud-Delschad-CV.pdf
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-pictures texlive-latex-extra lmodern
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/delschadm/delschadm.github.io/bccb3e53f7d0d407788e131f8c9d8c106836c499/assets/profil-pic.jpeg -o assets/portrait.jpeg
+          for source in main main-en; do
+            for pass in 1 2; do
+              xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$source.tex"
+            done
+          done
+          mv main.pdf Masud-Delschad-CV.pdf
+          mv main-en.pdf Masud-Delschad-CV-EN.pdf
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view cv-masud >/dev/null 2>&1; then
-            gh release upload cv-masud Masud-Delschad-CV.pdf --clobber
+            gh release upload cv-masud Masud-Delschad-CV.pdf Masud-Delschad-CV-EN.pdf --clobber
           else
-            gh release create cv-masud Masud-Delschad-CV.pdf --target "$GITHUB_SHA" --title "Masud Delschad – Lebenslauf" --notes "Automatisch aus dem Branch cv_masud erstellt." --latest=false
+            gh release create cv-masud Masud-Delschad-CV.pdf Masud-Delschad-CV-EN.pdf --target "$GITHUB_SHA" --title "Masud Delschad – Lebenslauf" --notes "Automatisch aus dem Branch cv_masud erstellt." --latest=false
           fi
